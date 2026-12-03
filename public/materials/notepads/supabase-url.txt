@@ -1,0 +1,6 @@
+SUPABASE_URL
+https://dwiupebdnsrjtkeszmnr.supabase.co
+
+
+SUPABASE_PUBLISHABLE_KEY
+sb_publishable_mmQxd52-exG6PeyS3Fg9qg_Jo_ST6eD
