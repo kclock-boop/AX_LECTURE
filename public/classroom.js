@@ -1,0 +1,89 @@
+const toolbar = document.querySelector('.toolbar');
+const search = document.querySelector('#materials-search');
+const jump = document.querySelector('#jump-menu');
+const feedback = document.querySelector('#search-feedback');
+const noResults = document.querySelector('#no-results');
+const materials = [...document.querySelectorAll('.material')];
+
+function searchable(value) {
+  return value.normalize('NFKC').toLocaleLowerCase('ko');
+}
+
+const searchIndex = materials.map(material => searchable(`${material.textContent} ${material.dataset.keywords}`));
+
+function filterMaterials() {
+  const query = searchable(search.value.trim());
+  const terms = query ? query.split(/\s+/) : [];
+  let count = 0;
+
+  materials.forEach((material, index) => {
+    const matches = terms.every(term => searchIndex[index].includes(term));
+    material.hidden = !matches;
+    count += Number(matches);
+  });
+
+  noResults.hidden = count !== 0;
+  feedback.textContent = query ? `검색 결과 ${count}개` : '';
+}
+
+function resetSearch() {
+  search.value = '';
+  filterMaterials();
+}
+
+function openMaterial(id, moveFocus = false) {
+  const material = materials.find(item => item.id === id);
+  if (!material) return;
+  if (material.hidden) resetSearch();
+
+  material.open = true;
+  if (moveFocus) material.querySelector('summary').focus({ preventScroll: true });
+  material.scrollIntoView({ block: 'start' });
+}
+
+search.addEventListener('input', filterMaterials);
+search.form.addEventListener('submit', event => event.preventDefault());
+document.querySelector('#clear-search').addEventListener('click', () => {
+  resetSearch();
+  search.focus();
+});
+
+jump.addEventListener('change', () => {
+  const id = jump.value;
+  if (id) {
+    if (location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
+    openMaterial(id, true);
+    jump.selectedIndex = 0;
+  }
+});
+
+document.querySelectorAll('.hero-actions a').forEach(link => {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    openMaterial(link.hash.slice(1), true);
+  });
+});
+
+function followHash() {
+  openMaterial(location.hash.slice(1));
+}
+
+let previousOpen;
+window.addEventListener('beforeprint', () => {
+  if (previousOpen) return;
+  previousOpen = materials.map(material => material.open);
+  materials.forEach(material => { material.open = true; });
+});
+window.addEventListener('afterprint', () => {
+  if (!previousOpen) return;
+  materials.forEach((material, index) => { material.open = previousOpen[index]; });
+  previousOpen = undefined;
+});
+document.querySelector('#print').addEventListener('click', () => window.print());
+
+window.addEventListener('hashchange', followHash);
+toolbar.hidden = false;
+filterMaterials();
+followHash();

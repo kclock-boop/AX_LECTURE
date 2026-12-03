@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AX 강의 자료와 실습 안내. GitHub에서 변경을 기록하고 Netlify로 웹사이트를 배포합니다.">
+  <meta name="theme-color" content="#0d1639">
+  <title>AX 강의실</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="classroom.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#classroom">강의 자료로 건너뛰기</a>
+  <header class="masthead">
+    <div class="container topbar">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">AX</span> <span>AX 강의실</span></a>
+      <a class="source-link" href="https://github.com/kclock-boop/AX_LECTURE">GitHub 저장소 <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="hero">
+      <div class="hero-image" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="eyebrow">AI 전환 · 웹 배포 실습</p>
+        <h1>AX 강의실</h1>
+        <p class="hero-copy">AI로 업무에 필요한 웹페이지를 만들고,<br>GitHub와 Netlify를 연결해 배포합니다.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#program">강의 프로그램 <span aria-hidden="true">↓</span></a>
+          <a class="button button-ghost" href="#practice">실습 교재 열기</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container classroom" id="classroom">
+    <div class="toolbar" aria-label="강의 자료 도구" hidden>
+      <form class="search" role="search">
+        <label class="sr-only" for="materials-search">강의 자료 검색</label>
+        <span class="search-icon" aria-hidden="true"></span>
+        <input id="materials-search" name="q" type="search" placeholder="강의 자료 검색" autocomplete="off" aria-controls="material-list">
+      </form>
+      <label class="jump">
+        <span class="sr-only">자료 바로가기</span>
+        <select id="jump-menu" aria-label="자료 바로가기">
+          <option value="">자료 바로가기</option>
+          <option value="instructor">강사소개</option>
+          <option value="lecture">강의교재</option>
+          <option value="practice">실습교재</option>
+          <option value="program">프로그램</option>
+          <option value="notes">기타사항</option>
+        </select>
+      </label>
+      <button class="button button-light" type="button" id="print">인쇄 / PDF</button>
+    </div>
+
+    <div class="columns">
+      <section aria-labelledby="materials-heading" class="materials">
+        <h2 id="materials-heading">강의 자료</h2>
+        <p class="sr-only" id="search-feedback" role="status"></p>
+        <div class="material-list" id="material-list">
+          <details class="material" id="instructor" data-keywords="강사 소개 프로필 이력 경력">
+            <summary>
+              <span class="tile tile-indigo" aria-hidden="true"><i class="icon icon-person"></i></span>
+              <span class="material-label"><strong>강사소개</strong><span>강사 프로필 및 수업 안내</span></span>
+              <span class="chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="material-body">
+              <p>강사 성명과 약력은 안내가 확정되면 이곳에서 확인할 수 있습니다.</p>
+              <p>수업에서는 업무에 반복되는 문제를 하나 고르고, 이를 돕는 웹페이지를 만들어 배포합니다.</p>
+            </div>
+          </details>
+
+          <details class="material" id="lecture" data-keywords="강의 교재 이론 개념 AX 인공지능 AI 프롬프트 배포 커밋">
+            <summary>
+              <span class="tile tile-blue" aria-hidden="true"><i class="icon icon-book"></i></span>
+              <span class="material-label"><strong>강의교재</strong><span>AX의 기본 개념 · GitHub와 Netlify의 역할</span></span>
+              <span class="chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="material-body">
+              <h3>AX의 출발점은 업무 문제입니다</h3>
+              <p>AI 전환(AX)은 AI를 활용해 일하는 방식을 바꾸는 과정입니다. 반복되는 업무를 하나 선택하고, 현재 작업 시간과 개선 후 확인할 기준을 정합니다. 예를 들어 주간보고 항목을 모으는 데 걸리는 시간과 빠뜨린 항목 수를 비교할 수 있습니다.</p>
+              <h3>AI에 전달할 요청을 작성합니다</h3>
+              <p>페이지의 사용자, 필요한 정보, 사용자가 해야 할 행동, 결과의 확인 기준을 적습니다. 예를 들어 신규 직원이 모바일에서 준비물·제출 기한·문의 경로를 확인할 수 있는 한 페이지를 요청합니다.</p>
+              <h3>GitHub에 변경을 기록하고 Netlify에서 공개합니다</h3>
+              <p>GitHub 저장소는 소스와 커밋 이력을 보관합니다. Netlify는 연결한 저장소의 배포 브랜치에서 변경을 받아 웹사이트를 갱신합니다. 수강생에게는 배포 URL을 공유합니다.</p>
+            </div>
+          </details>
+
+          <details class="material" id="practice" data-keywords="실습 교재 워크시트 예제 파일 다운로드 HTML index commit publish">
+            <summary>
+              <span class="tile tile-teal" aria-hidden="true"><i class="icon icon-code">&lt;/&gt;</i></span>
+              <span class="material-label"><strong>실습교재</strong><span>실습 워크시트 · 첫 배포 · 자동 배포 확인</span></span>
+              <span class="chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="material-body">
+              <ol class="lesson-steps">
+                <li><strong>업무 사례 선택</strong> — 신규 직원 안내, 주간보고 등 실제로 개선할 업무를 정합니다.</li>
+                <li><strong>예제 파일 준비</strong> — 아래 예제를 내려받아 <code>index.html</code>로 이름을 바꾸고 내용을 수정합니다.</li>
+                <li><strong>GitHub에 커밋</strong> — 자신의 실습 저장소에 파일을 올리고 기본 브랜치에서 확인합니다.</li>
+                <li><strong>Netlify에 연결</strong> — 기존 Git 프로젝트 가져오기를 선택하고 실습 저장소를 선택합니다. 예제의 빌드 명령은 비워 두고 게시 디렉터리는 <code>.</code>으로 지정합니다.</li>
+                <li><strong>재배포 확인</strong> — GitHub에서 제목을 한 번 더 수정해 커밋한 뒤 Netlify 배포 상세와 공개 URL을 확인합니다.</li>
+              </ol>
+              <div class="resource-links">
+                <a class="button button-light" href="materials/worksheet.md" download>워크시트 다운로드</a>
+                <a class="button button-light" href="materials/starter.html" download="index.html">예제 HTML 다운로드</a>
+              </div>
+            </div>
+          </details>
+
+          <details class="material" id="program" data-keywords="프로그램 순서 시간 일정 커리큘럼 차시 도입 설계 배포 피드백">
+            <summary>
+              <span class="tile tile-violet" aria-hidden="true"><i class="icon icon-calendar"></i></span>
+              <span class="material-label"><strong>프로그램</strong><span>업무 사례 선정부터 배포와 결과 공유까지</span></span>
+              <span class="chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="material-body">
+              <ol class="lesson-steps">
+                <li><strong>업무 사례 선정</strong> — 반복 업무와 사용자, 개선 기준을 정합니다.</li>
+                <li><strong>웹페이지 제작</strong> — AI로 초안을 작성하고 모바일에서 내용과 동선을 검토합니다.</li>
+                <li><strong>GitHub · Netlify 배포</strong> — 소스를 올리고 저장소를 연결해 공개 URL을 만듭니다.</li>
+                <li><strong>결과 공유</strong> — URL을 교환하고 찾기 어려운 정보나 놓친 기능을 검토합니다.</li>
+              </ol>
+              <p class="muted">실제 강의 일시와 세부 시간표는 확정 후 안내합니다.</p>
+            </div>
+          </details>
+
+          <details class="material" id="notes" data-keywords="기타 사항 공지 준비물 오류 404 개인정보 문의 FAQ">
+            <summary>
+              <span class="tile tile-amber" aria-hidden="true"><i class="icon icon-info">i</i></span>
+              <span class="material-label"><strong>기타사항</strong><span>수강 전 준비물 · 자주 묻는 질문</span></span>
+              <span class="chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="material-body">
+              <h3>무엇을 준비하나요?</h3>
+              <p>노트북과 웹 브라우저를 준비하고 GitHub·Netlify 로그인 가능 여부를 확인합니다. 실제 업무 정보는 공개 가능한 예시로 바꿔 실습에 사용합니다.</p>
+              <h3>배포는 성공했는데 페이지가 열리지 않아요</h3>
+              <p>게시 디렉터리의 첫 화면 파일 이름이 <code>index.html</code>인지 확인합니다. 최근 수정 내용이 보이지 않으면 배포의 브랜치와 커밋을 GitHub의 최신 변경과 비교합니다.</p>
+              <h3>실습 결과는 어떻게 공유하나요?</h3>
+              <p>배포 URL과 개선한 업무를 한 줄로 정리합니다. 공유 전에 로그인하지 않은 브라우저에서도 사이트가 열리는지 확인합니다.</p>
+            </div>
+          </details>
+        </div>
+        <div class="empty" id="no-results" hidden>
+          <p>검색 결과가 없습니다.</p>
+          <button class="button button-light" id="clear-search" type="button">검색어 지우기</button>
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="실습 및 배포 안내">
+        <section class="setup" aria-labelledby="setup-heading">
+          <h2 id="setup-heading">실습 준비</h2>
+          <ul class="setup-list">
+            <li><a href="https://github.com/login"><span class="service service-github" aria-hidden="true">GH</span><span><strong>GitHub</strong><small>저장소 만들기 · 변경 기록</small></span><span class="external" aria-hidden="true">↗</span></a></li>
+            <li><a href="https://app.netlify.com/"><span class="service service-netlify" aria-hidden="true">N</span><span><strong>Netlify</strong><small>저장소 연결 · 웹사이트 배포</small></span><span class="external" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </section>
+        <section class="outcome" aria-labelledby="outcome-heading">
+          <h2 id="outcome-heading">실습 완료 기준</h2>
+          <ul>
+            <li>GitHub에 변경 이력이 남아 있어요.</li>
+            <li>Netlify 배포 URL이 열려요.</li>
+            <li>새 커밋이 사이트에 자동으로 반영돼요.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner"><span>AX 강의실</span><a href="https://github.com/kclock-boop/AX_LECTURE">GitHub 소스 보기 <span aria-hidden="true">↗</span></a></div>
+  </footer>
+</body>
+</html>
