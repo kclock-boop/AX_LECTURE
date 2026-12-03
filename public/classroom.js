@@ -66,6 +66,22 @@ document.querySelectorAll('.hero-actions a').forEach(link => {
   });
 });
 
+const musicCover = document.querySelector('#music-cover');
+musicCover?.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+
+  const player = document.createElement('iframe');
+  player.className = 'music-player';
+  player.title = '꿈꾸는 어른 YouTube 재생기';
+  player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  player.allowFullscreen = true;
+  player.referrerPolicy = 'strict-origin-when-cross-origin';
+  player.src = musicCover.dataset.embed;
+  musicCover.replaceWith(player);
+  player.focus({ preventScroll: true });
+});
+
 function followHash() {
   openMaterial(location.hash.slice(1));
 }
