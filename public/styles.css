@@ -24,6 +24,11 @@ button, select { cursor: pointer; }
 .skip-link:focus { transform: translateY(0); }
 
 .masthead { background: var(--navy); color: #fff; }
+.partner-bar { background: var(--surface); }
+.partner-logos { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 16px; padding-block: 8px; }
+.partner-logo { display: block; max-width: 100%; height: auto; }
+.partner-logo-school { width: 150px; }
+.partner-logo-company { width: 236px; justify-self: end; border-radius: 4px; }
 .topbar { min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
 .brand, .source-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: .875rem; font-weight: 700; }
 .brand-mark { display: grid; place-items: center; width: 34px; height: 32px; border-radius: 9px; background: #bbcbff; color: #101b47; font: 850 .9rem/1 system-ui, sans-serif; }
