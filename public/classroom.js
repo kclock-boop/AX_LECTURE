@@ -67,9 +67,50 @@ document.querySelectorAll('.hero-actions a').forEach(link => {
 });
 
 const musicTrigger = document.querySelector('#music-trigger');
+const carol = document.querySelector('#winter-carol');
+const carolButton = document.querySelector('#carol-toggle');
+let musicPlayer;
+
+if (carol && carolButton) {
+  const hero = carol.closest('.hero');
+  const label = document.querySelector('#carol-label');
+  const status = document.querySelector('#carol-status');
+
+  carolButton.hidden = false;
+  carol.addEventListener('play', () => { label.textContent = '캐럴 일시정지'; });
+  carol.addEventListener('playing', () => {
+    if (musicPlayer) {
+      musicPlayer.replaceWith(musicTrigger);
+      musicPlayer = undefined;
+    }
+    hero.classList.add('carol-playing');
+  });
+  carol.addEventListener('waiting', () => { hero.classList.remove('carol-playing'); });
+  carol.addEventListener('pause', () => {
+    label.textContent = '캐럴 재생';
+    hero.classList.remove('carol-playing');
+  });
+  carol.addEventListener('error', () => { status.hidden = false; });
+
+  carolButton.addEventListener('click', async () => {
+    if (!carol.paused) {
+      carol.pause();
+      return;
+    }
+
+    status.hidden = true;
+    try {
+      await carol.play();
+    } catch (error) {
+      if (error.name !== 'AbortError') status.hidden = false;
+    }
+  });
+}
+
 musicTrigger?.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
+  carol?.pause();
 
   const player = document.createElement('iframe');
   player.className = 'music-player';
@@ -78,6 +119,7 @@ musicTrigger?.addEventListener('click', event => {
   player.allowFullscreen = true;
   player.referrerPolicy = 'strict-origin-when-cross-origin';
   player.src = musicTrigger.dataset.embed;
+  musicPlayer = player;
   musicTrigger.replaceWith(player);
   player.focus({ preventScroll: true });
 });
