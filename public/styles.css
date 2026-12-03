@@ -105,6 +105,12 @@ h1 { margin-block-end: 12px; font-size: clamp(3rem, 6vw, 4.75rem); letter-spacin
 .lesson-steps { margin: 0; padding-left: 22px; }
 .lesson-steps li + li { margin-top: 8px; }
 .resource-links, .muted { margin-top: 14px; }
+.poc-form label { display: block; margin-bottom: 6px; font-size: .9rem; font-weight: 730; }
+.poc-controls { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+.poc-controls input { width: min(11rem, 100%); min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.poc-controls button:disabled { cursor: wait; opacity: .7; }
+.poc-status { margin-top: 8px; color: var(--muted); font-size: .9rem; }
+.poc-status:empty { margin: 0; }
 .muted { color: var(--muted); }
 code { border-radius: 4px; background: #e9eef9; color: #253360; padding: 1px 4px; }
 .empty { padding: 24px; border: 1px dashed #a1b0cf; border-radius: 14px; }
@@ -172,7 +178,7 @@ code { border-radius: 4px; background: #e9eef9; color: #253360; padding: 1px 4px
 @media print {
   body, .masthead, .setup { color: #000; background: #fff; }
   .container { width: 100%; }
-  .topbar, .toolbar, .hero-actions, .hero-image, .chevron, .tile, .skip-link, .footer, .empty, .class-music, .carol-status { display: none !important; }
+  .topbar, .toolbar, .hero-actions, .hero-image, .chevron, .tile, .skip-link, .footer, .empty, .class-music, .carol-status, .poc-form { display: none !important; }
   .hero-inner { min-height: auto; padding: 0 0 14pt; }
   h1 { font-size: 28pt; }
   .hero-copy, .eyebrow, .setup-list a, .setup-list small { color: #222; }

@@ -6,8 +6,8 @@
   <meta name="description" content="AX 강의 자료와 실습 안내. GitHub에서 변경을 기록하고 Netlify로 웹사이트를 배포합니다.">
   <meta name="theme-color" content="#0d1639">
   <title>AX 강의실</title>
-  <link rel="stylesheet" href="styles.css?v=winter-carol">
-  <script src="classroom.js?v=winter-carol" defer></script>
+  <link rel="stylesheet" href="styles.css?v=poc-lock">
+  <script src="classroom.js?v=poc-lock" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#classroom">강의 자료로 건너뛰기</a>
@@ -167,23 +167,22 @@
             </div>
           </details>
 
-          <details class="material" id="poc" data-keywords="PoC 사례 개념 검증 proof of concept highnoon taehwa">
+          <details class="material" id="poc" data-keywords="PoC 사례 개념 검증 proof of concept">
             <summary>
               <span class="tile tile-teal" aria-hidden="true"><i class="icon icon-code">✓</i></span>
-              <span class="material-label"><strong>PoC사례</strong><span>하이눈 · 태화</span></span>
+              <span class="material-label"><strong>PoC사례</strong><span>비밀번호 입력 후 열람</span></span>
               <span class="chevron" aria-hidden="true"></span>
             </summary>
             <div class="material-body">
-              <h3>하이눈정보통신</h3>
-              <p>종합관리 엑셀을 불러와 공사 건수와 포설·접속·AT 입력 현황을 확인하는 사례입니다.</p>
-              <div class="resource-links">
-                <a class="button button-light" href="https://highnoon1.netlify.app/" target="_blank" rel="noopener">하이눈 사례 열기</a>
-              </div>
-              <h3>태화 업무자동화 4차 종합플랫폼</h3>
-              <p>코일·원자재 재고 대조, 업무 데스크, 현장안전포털 등 참여자 프로그램과 업무 지원 도구를 확인할 수 있습니다.</p>
-              <div class="resource-links">
-                <a class="button button-light" href="https://taehwapbl.netlify.app/v4/#programs" target="_blank" rel="noopener">태화 사례 열기</a>
-              </div>
+              <form class="poc-form" id="poc-form" action="https://ax-lecture.netlify.app/api/poc-cases" method="post">
+                <label for="poc-password">PoC사례 비밀번호</label>
+                <div class="poc-controls">
+                  <input id="poc-password" name="password" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]{4}" maxlength="4" aria-describedby="poc-status" required>
+                  <button class="button button-primary" type="submit">확인</button>
+                </div>
+                <p class="poc-status" id="poc-status" role="status"></p>
+              </form>
+              <div id="poc-results" tabindex="-1" hidden></div>
             </div>
           </details>
 

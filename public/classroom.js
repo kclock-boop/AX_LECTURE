@@ -128,6 +128,93 @@ function followHash() {
   openMaterial(location.hash.slice(1));
 }
 
+const pocForm = document.querySelector('#poc-form');
+if (pocForm) {
+  const panel = pocForm.closest('details');
+  const password = document.querySelector('#poc-password');
+  const submit = pocForm.querySelector('button');
+  const status = document.querySelector('#poc-status');
+  const results = document.querySelector('#poc-results');
+  let activeAttempt;
+
+  panel.addEventListener('toggle', () => {
+    if (panel.open) return;
+    activeAttempt?.abort();
+    activeAttempt = undefined;
+    pocForm.reset();
+    pocForm.hidden = false;
+    submit.disabled = false;
+    status.textContent = '';
+    results.replaceChildren();
+    results.hidden = true;
+  });
+
+  pocForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (activeAttempt) return;
+
+    const attempt = new AbortController();
+    activeAttempt = attempt;
+    submit.disabled = true;
+    status.textContent = '비밀번호를 확인하고 있습니다.';
+
+    try {
+      const response = await fetch(pocForm.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: password.value }),
+        signal: attempt.signal,
+      });
+      if (attempt.signal.aborted) return;
+      if (response.status === 401) {
+        status.textContent = '비밀번호가 맞지 않습니다.';
+        password.select();
+        return;
+      }
+      if (response.status === 429) {
+        status.textContent = '요청이 많습니다. 잠시 후 다시 시도해 주세요.';
+        return;
+      }
+      if (!response.ok) throw new Error('PoC cases unavailable');
+
+      const { cases } = await response.json();
+      if (attempt.signal.aborted) return;
+
+      const entries = cases.map(({ title, description, url, label }) => {
+        const destination = new URL(url);
+        if (destination.protocol !== 'https:') throw new Error('Invalid case URL');
+
+        const heading = document.createElement('h3');
+        heading.textContent = title;
+        const details = document.createElement('p');
+        details.textContent = description;
+        const actions = document.createElement('div');
+        actions.className = 'resource-links';
+        const link = document.createElement('a');
+        link.className = 'button button-light';
+        link.href = destination.href;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = label;
+        actions.append(link);
+        return [heading, details, actions];
+      });
+      results.replaceChildren(...entries.flat());
+      results.hidden = false;
+      pocForm.reset();
+      pocForm.hidden = true;
+      results.focus({ preventScroll: true });
+    } catch {
+      if (!attempt.signal.aborted) status.textContent = '사례를 불러올 수 없습니다. 다시 시도해 주세요.';
+    } finally {
+      if (activeAttempt === attempt) {
+        activeAttempt = undefined;
+        submit.disabled = false;
+      }
+    }
+  });
+}
+
 let previousOpen;
 window.addEventListener('beforeprint', () => {
   if (previousOpen) return;
